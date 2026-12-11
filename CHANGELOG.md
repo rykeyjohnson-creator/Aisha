@@ -7,6 +7,11 @@ edit it by hand.
 For what the app can do today, see the [README](README.md) and the [docs](https://antigem.github.io/docs/). The whole
 documentation as one text file, for AI tools: [llms-full.txt](https://antigem.github.io/llms-full.txt).
 
+## 2.0.9-beta.4 (beta) · 2026-12-11
+
+1. The voice assistant is Aisha now: its name, its spoken answers, the Quick Settings tile, the launcher shortcut icon and the wake phrase ("hey aisha") all use Aisha. Internal names stay as they were, so nothing else breaks
+2. New aisha_overview tool: Aisha reads every agent's chats in one go (Claude Code, Antigravity, OpenCode, Codex, DeepSeek Harness) - what is working, what waits for you, what was touched last - and tells you what is happening and what to do next
+
 ## 2.0.9-beta.3 (beta) · 2026-12-11
 
 1. The app's name is Aisha everywhere now: a new launcher icon, splash screen and notification icon, and every message inside the app (toasts, notifications, crash reports, agent prompts, settings and permission guidance) says Aisha instead of the old name
