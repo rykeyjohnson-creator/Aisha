@@ -111,7 +111,7 @@ object JarvisEvents {
     /** The one line the chat shows for the whole batch. */
     fun label(events: List<Event>): String {
         val parts = events.map { e -> if (e.title.isBlank()) "Mission: ${kindWord(e.kind)}" else "${e.title.take(30)}: ${kindWord(e.kind)}" }
-        val head = if (events.size == 1) "⚡ Jarvis · " else "⚡ Jarvis · ${events.size} updates — "
+        val head = if (events.size == 1) "⚡ Aisha · " else "⚡ Aisha · ${events.size} updates — "
         return head + parts.take(4).joinToString(" · ") + if (parts.size > 4) " · +${parts.size - 4} more" else ""
     }
 
@@ -148,7 +148,7 @@ object JarvisEvents {
     private fun handling(owner: String, events: List<Event>): String = buildString {
         val voice = owner == JarvisManagers.VOICE
         val kinds = events.map { it.kind }.toSet()
-        append("These are automatic messages from the Aisha app about work YOU delegated; they are not the user's words. ")
+        append("These are automatic messages from the app about work YOU delegated; they are not the user's words. ")
         append("Each <event> is separate: read every <task_reply> as that sub-agent's own report.\n")
         if (voice) append("- Tell the user with ONE jarvis_speak covering all events together (one or two short spoken sentences), not one call per event.\n")
         else append("- Write the user a short update in this chat (a line per event, plain and concrete).\n")

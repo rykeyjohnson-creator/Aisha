@@ -31,7 +31,7 @@ object CustomSlashCommands {
             name = "custom_plugin",
             description = "Create a custom Aisha plugin with the plugin developer MCP",
             expansion = """
-                The user wants to create a custom Aisha plugin: a package that gives you MCP tools and/or skills inside the Aisha app (tools can automate websites in the app's browser). What it should do: ${'$'}ARGUMENTS
+                The user wants to create a custom Aisha plugin: a package that gives you MCP tools and/or skills inside the app (tools can automate websites in the app's browser). What it should do: ${'$'}ARGUMENTS
                 If that is empty or unclear, first ask what the plugin should do and on which website, then continue.
 
                 1. Check that you have the Custom Aisha Plugin Developer MCP for this agent: its tools start with webview_extension_ (server custom_plugin_developer_mcp, or webview_extension_developer_mcp in older setups). If you don't have them, stop and tell the user to open MCP settings, add the "Custom Aisha Plugin Developer" preset, then reload tools or start a new chat and send this command again. Don't build the plugin without it: the SDK docs, installer, tests and logs come from that server.

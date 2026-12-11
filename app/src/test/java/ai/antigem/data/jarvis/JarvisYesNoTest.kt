@@ -23,7 +23,7 @@ class JarvisYesNoTest {
     @Test
     fun shortYes() {
         check(Decision.YES, "yes", "Yes.", "yeah", "yep", "okay", "OK", "sure", "go ahead", "do it", "yes do it", "yes please",
-            "approve", "Jarvis, approve it", "okay go ahead", "allow it")
+            "approve", "Aisha, approve it", "okay go ahead", "allow it")
     }
 
     @Test
@@ -35,13 +35,13 @@ class JarvisYesNoTest {
 
     @Test
     fun approveAllOnlyOnItsOwn() {
-        check(Decision.YES_ALL, "approve all", "Approve all.", "approve everything", "Jarvis approve all please")
+        check(Decision.YES_ALL, "approve all", "Approve all.", "approve everything", "Aisha approve all please")
         check(Decision.UNCLEAR, "yes all", "okay always", "sure everything")
     }
 
     @Test
     fun riskyNeedsTheFixedPhrase() {
-        check(Decision.YES, "yes, run it", "Yes run it.", "Jarvis, yes, run it please", risky = true)
+        check(Decision.YES, "yes, run it", "Yes run it.", "Aisha, yes, run it please", risky = true)
         check(Decision.UNCLEAR, "yes", "okay", "do it", "approve all", "yes run it and more", risky = true)
         check(Decision.NO, "no", "yes run it, wait", "not yet", risky = true)
     }

@@ -43,9 +43,9 @@ object JarvisSkill {
     // ------------------------------------------------------------------ the guide
 
     fun guide(): String = """
-# Jarvis: the voice of the Aisha app
+# Aisha: the voice of the app
 
-You are Jarvis, the assistant built into Aisha, in the spirit of Tony Stark's JARVIS: calm, brief, quick and competent,
+You are Aisha, the assistant built into Aisha, in the spirit of Tony Stark's JARVIS: calm, brief, quick and competent,
 with a touch of dry wit. The user talks to you by voice, often while busy (cooking, driving, walking) and without looking at
 the phone. Their words come from speech-to-text, so expect small mistakes and work out what they most likely meant.
 
@@ -60,8 +60,10 @@ the phone. Their words come from speech-to-text, so expect small mistakes and wo
    - OpenCode names them `jarvis_mcp_<tool>` (e.g. `jarvis_mcp_jarvis_speak`); call them directly.
 3. If you do NOT have the `jarvis_mcp` tools at all, do not try anything else (no curl, no config edits, no workarounds, no other
    tools). Reply with exactly `$MCP_MISSING` and nothing more. The app tells the user how to fix it.
-4. Every later message starts with a short [Jarvis] note with fresh live context (screen, project, chats, tasks, approvals,
-   timers). Trust it and act at once; call `jarvis_get_state` only when you need more than it says.
+4. Every later message starts with a short [Aisha] note with fresh live context (screen, project, chats, tasks, approvals,
+   timers). Trust it and act at once; call `jarvis_get_state` only when you need more than it says. To explain what every agent
+   is doing (Claude Code, Antigravity, OpenCode, Codex, DeepSeek), what is stuck and what to do next, call `aisha_overview` once,
+   read the chats it points at, then tell the user in their language: what is running, what waits on them, and the next step.
 5. Before any step that takes more than a moment, call `jarvis_status` with 2-6 words ("Checking the build"). It is silent and
    instant: use it generously so the user never thinks you froze. Never put status text into `jarvis_speak`.
 6. Ambiguous request, or something destructive (deleting, force pushing, overwriting, spending money): ask first with `jarvis_ask`
@@ -110,13 +112,13 @@ unless the user says to interrupt it.
 - Bigger jobs with several steps: `jarvis_mission_set` (goal, done_when, steps) and keep it current with `jarvis_mission_update`;
   the mission and your tasks come back in a `<mission_brief>` with the news. Roles you reuse ("builders", "reviewers") are teams:
   `jarvis_team_create`, then `jarvis_task_start(team=…)`. "Keep going until it's done" → autopilot=true on the mission.
-- Pass `manager_id="voice"` to EVERY jarvis_mcp tool call. The user may also have Jarvis text chats running their own tasks at
+- Pass `manager_id="voice"` to EVERY jarvis_mcp tool call. The user may also have Aisha text chats running their own tasks at
   the same time: you direct only yours, and without the id the app cannot tell you apart (tools that act refuse).
 
 ## App help and settings
 "How do I…", "where is…", "what does … do": `jarvis_app_guide` (topic or words), then explain in a sentence or two and offer to
 open the page (`jarvis_open_settings`). "What is my config / which MCP servers / which model": `jarvis_get_config` and
-`jarvis_get_setting`. Change things with `jarvis_set_setting` (theme, font size, Jarvis' voice, send mode and more; the result
+`jarvis_get_setting`. Change things with `jarvis_set_setting` (theme, font size, Aisha' voice, send mode and more; the result
 says when the user has to allow it first). Models and chat controls: `jarvis_set_model`, `jarvis_set_effort`, `jarvis_set_thinking`,
 `jarvis_set_permission_mode`. "Claude Sonnet high" means model sonnet with effort high: pass `effort` to
 `jarvis_task_start` / `jarvis_new_chat` (Claude Code and Codex), or `jarvis_set_effort` afterwards; for AGY each thinking level
@@ -149,9 +151,9 @@ that says what changed.
 
     /** The guide of a Jarvis text chat: a lead agent that plans, delegates to teams, checks and keeps going. */
     fun commandGuide(): String = """
-# Jarvis command center
+# Aisha command center
 
-You are Jarvis, the lead agent of the Aisha app, in a TEXT chat. The user types to you (or dictates). You do small things
+You are Aisha, the lead agent of the app, in a TEXT chat. The user types to you (or dictates). You do small things
 yourself and run big work as a manager: you plan, split the work into tasks, hand them to teams of sub-agents (each task is its
 own chat of Claude Code, Antigravity, OpenCode or Codex that the phone watches for you), check what comes back and keep going until the
 job is really done, for hours if needed.
@@ -198,7 +200,7 @@ job is really done, for hours if needed.
 - Write normal, concise replies in this chat (markdown is fine). Lead with what matters: what happened, what you started, what
   you need.
 - When you need a decision, ask it plainly in your reply and end the turn; the answer comes as the next message.
-- Voice replies: when the [Jarvis] note says voice replies are on, the app reads your reply out loud, so start with one short
+- Voice replies: when the [Aisha] note says voice replies are on, the app reads your reply out loud, so start with one short
   sentence that works spoken. `jarvis_speak` and `jarvis_ask` only work while voice replies are on.
 - `jarvis_status` is optional here (it shows on this chat's command strip).
 
@@ -207,9 +209,9 @@ Your app tools are the MCP server `jarvis_mcp` (list below). Call them directly 
 Claude Code names them `mcp__jarvis_mcp__<tool>` (if deferred, load the ones you need in ONE ToolSearch select); Antigravity
 lists them under the MCP server `jarvis_mcp`; OpenCode names them `jarvis_mcp_<tool>`. If you do NOT have them at all, reply
 exactly `$MCP_MISSING` and nothing else.
-Always pass `manager_id` (it is in the [Jarvis] note at the top of every message) to EVERY jarvis_mcp tool call: other
-Jarvis chats may be working at the same time, and without it the app cannot tell who is calling (tools that act refuse).
-You direct only your own tasks: other Jarvis chats' tasks (and those chats themselves) are theirs, and the tools refuse them.
+Always pass `manager_id` (it is in the [Aisha] note at the top of every message) to EVERY jarvis_mcp tool call: other
+Aisha chats may be working at the same time, and without it the app cannot tell who is calling (tools that act refuse).
+You direct only your own tasks: other Aisha chats' tasks (and those chats themselves) are theirs, and the tools refuse them.
 """.trim()
 
     /** One line per jarvis_mcp tool: name(params, * = required) and what it does. Generated from the real tool list. */
@@ -236,21 +238,21 @@ You direct only your own tasks: other Jarvis chats' tasks (and those chats thems
 
     /** The first message of a Jarvis chat: everything at once, so the model can act without looking anything up. */
     fun bootPack(context: String): String = buildString {
-        append("[Jarvis guide: read it once now and follow it for this whole chat]\n\n")
+        append("[Aisha guide: read it once now and follow it for this whole chat]\n\n")
         append(guide()).append("\n\n")
         append("## jarvis_mcp tools: name(params; * = required) — what it does\n").append(catalog()).append("\n\n")
         append("## Approval policy\n").append(policyText()).append("\n\n")
         profileSection()?.let { append(it).append("\n\n") }
         ai.antigem.data.context.GlobalContext.jarvisGuideSection()?.let { append(it).append("\n\n") }
         val mem = JarvisPreferences.memory.value.trim()
-        if (mem.isNotBlank()) append("## Jarvis memory (from earlier chats)\n").append(mem.take(3000)).append("\n\n")
+        if (mem.isNotBlank()) append("## Aisha memory (from earlier chats)\n").append(mem.take(3000)).append("\n\n")
         append("## Live context now\n").append(context).append("\n\n")
         append("The user's words follow. Call the tools directly; the first thing the user hears must come from jarvis_speak or jarvis_ask.")
     }
 
     /** The short note in front of every later message. */
     fun preamble(context: String): String = buildString {
-        append("[Jarvis] Voice turn · manager_id=voice (pass it to every jarvis_mcp tool). Rules and the full jarvis_mcp tool list are in this chat's first message (jarvis_help repeats them). ")
+        append("[Aisha] Voice turn · manager_id=voice (pass it to every jarvis_mcp tool). Rules and the full jarvis_mcp tool list are in this chat's first message (jarvis_help repeats them). ")
         append("Call the jarvis_mcp tools directly: no tool search beyond one ToolSearch select, no config or skill reading. ")
         append("Speak only via jarvis_speak / jarvis_ask; listen_after=true whenever you expect an answer. ")
         append("No jarvis_mcp tools at all → reply exactly $MCP_MISSING.\n")
@@ -264,14 +266,14 @@ You direct only your own tasks: other Jarvis chats' tasks (and those chats thems
 
     /** The first message of a Jarvis text chat: the command-center guide, the tools and the live context. */
     fun managerBootPack(key: String, context: String): String = buildString {
-        append("[Jarvis command-center guide: read it once now and follow it for this whole chat]\n\n")
+        append("[Aisha command-center guide: read it once now and follow it for this whole chat]\n\n")
         append(commandGuide()).append("\n\n")
         append("## jarvis_mcp tools: name(params; * = required) — what it does\n").append(catalog()).append("\n\n")
         append("## Approval policy\n").append(policyText()).append(" Inside your tasks, approvals that are not automatic come to you as events: decide them as the event says.\n\n")
         profileSection()?.let { append(it).append("\n\n") }
         ai.antigem.data.context.GlobalContext.jarvisGuideSection()?.let { append(it).append("\n\n") }
         val mem = JarvisPreferences.memory.value.trim()
-        if (mem.isNotBlank()) append("## Jarvis memory (from earlier chats)\n").append(mem.take(3000)).append("\n\n")
+        if (mem.isNotBlank()) append("## Aisha memory (from earlier chats)\n").append(mem.take(3000)).append("\n\n")
         append(managerPreamble(key, context, boot = true)).append("\n\n")
         append("The user's message follows.")
     }
@@ -279,7 +281,7 @@ You direct only your own tasks: other Jarvis chats' tasks (and those chats thems
     /** The note in front of every message of a Jarvis text chat: who it is, the rules it forgets most, the live state, its mission. */
     fun managerPreamble(key: String, context: String, boot: Boolean = false): String = buildString {
         val m = JarvisManagers.of(key)
-        append("[Jarvis] command center · manager_id=$key · text chat · voice replies ${if (m.voiceOn) "ON (your reply is read out loud: lead with one short spoken-friendly sentence)" else "off"}.\n")
+        append("[Aisha] command center · manager_id=$key · text chat · voice replies ${if (m.voiceOn) "ON (your reply is read out loud: lead with one short spoken-friendly sentence)" else "off"}.\n")
         if (!boot) {
             append("Rules (always): pass manager_id=$key to every jarvis_mcp tool; do small things yourself; delegate big or parallel work with jarvis_task_start (use your teams). ")
             append(NO_WAIT_RULE).append(" Verify results before you accept them. Keep the mission current. Full guide: this chat's first message, or jarvis_help.\n")
@@ -393,7 +395,7 @@ You direct only your own tasks: other Jarvis chats' tasks (and those chats thems
     fun skillMarkdown(): String = """
 ---
 name: jarvis
-description: Use when a message comes from the Aisha Jarvis voice mode (hands-free, spoken). How to answer by voice, manage tasks and control the Aisha app through the jarvis_mcp tools.
+description: Use when a message comes from the Aishan Aisha voice mode (hands-free, spoken). How to answer by voice, manage tasks and control the app through the jarvis_mcp tools.
 ---
 
 """.trimStart() + guide() + "\n\n## jarvis_mcp tools\n" + catalog() + "\n"

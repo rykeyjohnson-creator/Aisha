@@ -562,14 +562,14 @@ object JarvisController {
                 // the turn ended with an error and no words: one plain sentence, never the error card itself
                 val err = reply.error ?: return@launch
                 showNotice(L.jarvis.controller.jarvisAgentStoppedWithAnError(err.take(160)))
-                addLog("Jarvis", L.jarvis.controller.errorValue(err.take(160)))
+                addLog("Aisha", L.jarvis.controller.errorValue(err.take(160)))
                 speakOut(L.jarvis.controller.sorryIRanIntoAProblem(firstSentence(err, 120)))
                 return@launch
             }
             // only the words it wrote for the user: never its thinking, tool markers or markdown
             val spoken = spokenForm(text)
             if (spoken.isNotBlank()) {
-                addLog("Jarvis", spoken)
+                addLog("Aisha", spoken)
                 // a plain-text answer that asks something still opens the microphone for the reply
                 if (spoken.trimEnd().endsWith("?")) { listenAfterRequested = true; expectingReply = true }
                 speakOut(spoken)
@@ -590,7 +590,7 @@ object JarvisController {
     private suspend fun onMcpMissing() {
         _mcpProblem.value = true
         showNotice(L.jarvis.controller.jarvisAppToolsJarvisMcpAre(agentLabel()), "setup")
-        addLog("Jarvis", L.jarvis.controller.myAppToolsArentConnected)
+        addLog("Aisha", L.jarvis.controller.myAppToolsArentConnected)
         speakOut(L.jarvis.controller.myAppToolsArentConnectedYet)
     }
 
@@ -766,7 +766,7 @@ object JarvisController {
         }
         postStatus(L.jarvis.controller.doneTitle(title), explicit = false)
         if (listening.value || pendingAsk != null) return // never talk over the user
-        addLog("Jarvis", msg)
+        addLog("Aisha", msg)
         speakOut(msg)
     }
 
@@ -797,7 +797,7 @@ object JarvisController {
         scope.launch {
             var w = 0
             while ((listening.value || pendingAsk != null) && w < 240) { delay(500); w++ }
-            addLog("Jarvis", msg)
+            addLog("Aisha", msg)
             speakOut(msg)
         }
     }
@@ -809,7 +809,7 @@ object JarvisController {
         scope.launch {
             var w = 0
             while ((listening.value || pendingAsk != null) && w < 240) { delay(500); w++ }
-            addLog("Jarvis", t)
+            addLog("Aisha", t)
             speakOut(t)
         }
     }
@@ -1254,7 +1254,7 @@ object JarvisController {
                 speakOut(L.jarvis.controller.okay)
             }
             said(P.cmdRepeat) -> {
-                val last = _said.value.ifBlank { _log.value.lastOrNull { it.first == "Jarvis" }?.second.orEmpty() }
+                val last = _said.value.ifBlank { _log.value.lastOrNull { it.first == "Aisha" }?.second.orEmpty() }
                 // repeating a question opens the microphone for its answer again
                 if (last.trimEnd().endsWith("?")) { listenAfterRequested = true; expectingReply = true }
                 speakOut(last.ifBlank { L.jarvis.controller.iHaventSaidAnythingYet })
@@ -1532,7 +1532,7 @@ object JarvisController {
      * about to be sent there again; it is left out of the recap so the model does not take it as already handled.
      */
     private fun replaceMissingChat(id: String, resending: String?) {
-        Log.i(TAG, "the Jarvis chat $id is gone: starting a new one")
+        Log.i(TAG, "the Aisha chat $id is gone: starting a new one")
         JarvisPreferences.removeChatId(id)
         newSession(carry = true, clearLog = false)
         if (resending != null && JarvisPreferences.carryOver.value) carryText = buildCarry(exclude = resending)
@@ -1545,14 +1545,14 @@ object JarvisController {
         val recent = lines.takeLast(10).joinToString("\n") { "${it.first}: ${it.second}" }
         if (recent.isBlank()) return ""
         // the memory note itself is part of the guide of the new chat
-        return "The previous Jarvis chat was closed. Its last lines (continue from here without repeating them):\n$recent"
+        return "The previous Aisha chat was closed. Its last lines (continue from here without repeating them):\n$recent"
     }
 
     /** [retried]: this is the second try, in a new chat, after the old Jarvis chat turned out to be gone. */
     private suspend fun sendToJarvis(m: Outgoing, interrupted: Boolean = false, retried: Boolean = false) {
         val reason = rotationReason()
         if (reason != null) {
-            Log.i(TAG, "new Jarvis chat ($reason)")
+            Log.i(TAG, "new Aisha chat ($reason)")
             newSession(carry = true)
         }
         val carry = carryText
@@ -1573,7 +1573,7 @@ object JarvisController {
             append(if (needsBoot) JarvisSkill.bootPack(context) else JarvisSkill.preamble(context))
             // the user changed the persona or their notes in Settings since this chat was told: tell it once
             if (!needsBoot && JarvisPreferences.profileSentFor.value != "$chatId|${JarvisSkill.profileHash()}") {
-                append("\n\n[Updated by the user in Settings → Jarvis, follow from now on]\n")
+                append("\n\n[Updated by the user in Settings → Aisha, follow from now on]\n")
                 append(JarvisSkill.profileSection() ?: "The persona and the notes about the user were cleared: drop what they said.")
             }
             if (interrupted) append("\n(The user interrupted your previous turn with this message: switch to it.)")
@@ -1637,14 +1637,14 @@ object JarvisController {
         if (id.isBlank() || JarvisPreferences.currentChatAgent.value != AgentKind.CLAUDE.name) {
             b.startNewChat()
             delay(150)
-            id = b.currentConversation.value?.id ?: error("Could not create the Jarvis chat")
+            id = b.currentConversation.value?.id ?: error("Could not create the Aisha chat")
             JarvisPreferences.currentChatId.set(id)
             JarvisPreferences.currentChatAgent.set(AgentKind.CLAUDE.name)
             JarvisPreferences.addChatId(id)
             JarvisPreferences.modelId.value.takeIf { it.isNotBlank() }?.let { b.selectModel(it) }
             scope.launch {
                 delay(6000)
-                b.renameConversation(id, "Jarvis · " + java.text.SimpleDateFormat("MMM d, HH:mm", java.util.Locale.getDefault()).format(java.util.Date()))
+                b.renameConversation(id, "Aisha · " + java.text.SimpleDateFormat("MMM d, HH:mm", java.util.Locale.getDefault()).format(java.util.Date()))
                 runCatching { vm.claudeBackend.refreshSessions() }
             }
         } else if (b.currentConversation.value?.id != id) {
@@ -1673,14 +1673,14 @@ object JarvisController {
         if (id.isBlank() || JarvisPreferences.currentChatAgent.value != AgentKind.OPENCODE.name || gone) {
             b.startNewChat()
             delay(150)
-            id = b.currentConversation.value?.id ?: error("Could not create the Jarvis chat")
+            id = b.currentConversation.value?.id ?: error("Could not create the Aisha chat")
             JarvisPreferences.currentChatId.set(id)
             JarvisPreferences.currentChatAgent.set(AgentKind.OPENCODE.name)
             JarvisPreferences.addChatId(id)
             if (wanted.isNotBlank()) b.selectModel(wanted)
             scope.launch {
                 delay(6000)
-                b.renameConversation(id, "Jarvis · " + java.text.SimpleDateFormat("MMM d, HH:mm", java.util.Locale.getDefault()).format(java.util.Date()))
+                b.renameConversation(id, "Aisha · " + java.text.SimpleDateFormat("MMM d, HH:mm", java.util.Locale.getDefault()).format(java.util.Date()))
                 runCatching { vm.openCodeBackend.refreshSessions() }
             }
         } else if (b.currentConversation.value?.id != id) {
@@ -1711,7 +1711,7 @@ object JarvisController {
             JarvisPreferences.addChatId(id)
             scope.launch {
                 delay(6000)
-                b.renameConversation(id, "Jarvis · " + java.text.SimpleDateFormat("MMM d, HH:mm", java.util.Locale.getDefault()).format(java.util.Date()))
+                b.renameConversation(id, "Aisha · " + java.text.SimpleDateFormat("MMM d, HH:mm", java.util.Locale.getDefault()).format(java.util.Date()))
                 runCatching { vm.codexBackend.refreshThreads() }
             }
         } else if (b.currentConversation.value?.id != id) {
@@ -1745,7 +1745,7 @@ object JarvisController {
             JarvisPreferences.addChatId(id)
             scope.launch {
                 delay(6000)
-                b.renameConversation(id, "Jarvis · " + java.text.SimpleDateFormat("MMM d, HH:mm", java.util.Locale.getDefault()).format(java.util.Date()))
+                b.renameConversation(id, "Aisha · " + java.text.SimpleDateFormat("MMM d, HH:mm", java.util.Locale.getDefault()).format(java.util.Date()))
                 runCatching { vm.dshBackend.refreshSessions() }
             }
         } else if (b.currentConversation.value?.id != id) {
@@ -1792,8 +1792,8 @@ object JarvisController {
 
     /** Sends [text] to an existing chat by id; the chat becomes a watched task. Does not change the chat on screen. */
     suspend fun sendToChat(id: String, text: String, owner: String = JarvisManagers.VOICE): String {
-        if (id == JarvisPreferences.currentChatId.value) return "That is the Jarvis chat itself."
-        if (JarvisManagers.isTextManager(id)) return "That is a Jarvis chat, not a work chat."
+        if (id == JarvisPreferences.currentChatId.value) return "That is the Aisha chat itself."
+        if (JarvisManagers.isTextManager(id)) return "That is an Aisha chat, not a work chat."
         if (JarvisTasks.isTask(id)) return JarvisTasks.reply(id, text, interrupt = false)
         if (vm.allConversations.value.find { it.id == id }?.isRunning == true) {
             return "That chat is busy working, so nothing was sent. Do not interrupt it: handle the request yourself, or ask the user."
@@ -2021,7 +2021,7 @@ object JarvisController {
      * = it did not say, then a question opens the microphone. The last call of a turn decides.
      */
     suspend fun say(text: String, listenAfter: Boolean? = null, wait: Boolean = false) {
-        addLog("Jarvis", text)
+        addLog("Aisha", text)
         turnSpoke = true
         val wants = listenAfter ?: text.trimEnd().endsWith("?")
         listenAfterRequested = wants
@@ -2037,7 +2037,7 @@ object JarvisController {
         // the answer comes back to the model here: no extra listening afterwards for an earlier jarvis_speak of this turn
         listenAfterRequested = false
         try {
-            addLog("Jarvis", question)
+            addLog("Aisha", question)
             turnSpoke = true
             speakOut(question, wait = true)
             if (!startListening(origin = Origin.ASK)) return null
@@ -2082,7 +2082,7 @@ object JarvisController {
     // ------------------------------------------------------------------ wake phrase
 
     private val nameAliases = mapOf(
-        "jarvis" to listOf("jarvis", "jervis", "jarvas", "jarves", "jarvys", "javis", "jarviss", "jarvi")
+        "aisha" to listOf("aisha", "aishaa", "aishah", "aysha", "ayesha", "aayesha", "aisa", "aish")
     )
     @Volatile private var wakeKey = ""
     @Volatile private var wakeRegexCache: Regex? = null
@@ -2090,7 +2090,7 @@ object JarvisController {
     private fun normalize(s: String) = s.lowercase().replace(Regex("[^\\p{L}0-9' ]"), " ").replace(Regex("\\s+"), " ").trim()
 
     private fun wakePhrases(): List<String> =
-        JarvisPreferences.wakePhrase.value.split(',', '|').map { normalize(it) }.filter { it.isNotBlank() }.ifEmpty { listOf("hey jarvis") }
+        JarvisPreferences.wakePhrase.value.split(',', '|').map { normalize(it) }.filter { it.isNotBlank() }.ifEmpty { listOf("hey aisha") }
 
     /** The phrase with the usual mishearings of its name ("hey jervis"). */
     private fun variants(phrase: String): List<String> {
@@ -2517,7 +2517,7 @@ object JarvisController {
         // each Jarvis chat answers only for its own work
         val list = every.filter { canResolve(it, caller) }
         if (!all && !key.isNullOrBlank() && list.none { it.key == key } && every.any { it.key == key }) {
-            return "That request belongs to another Jarvis chat's work: only that chat (or the user) can answer it."
+            return "That request belongs to another Aisha chat's work: only that chat (or the user) can answer it."
         }
         val targets = if (all || key.isNullOrBlank()) list else list.filter { it.key == key }
         if (targets.isEmpty()) return "Nothing of yours is waiting for approval."
@@ -2545,7 +2545,7 @@ object JarvisController {
     /** "Jarvis approved: …" in Jarvis' conversation, on its notice chip and in a notification, so no approval goes unseen. */
     private fun noteApproved(p: Perm) {
         val text = L.jarvis.controller.jarvisApprovedValue(p.summary.take(140))
-        addLog("Jarvis", text)
+        addLog("Aisha", text)
         showNotice(text)
         runCatching {
             val nm = androidx.core.app.NotificationManagerCompat.from(app)
