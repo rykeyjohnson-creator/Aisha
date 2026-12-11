@@ -7,6 +7,11 @@ edit it by hand.
 For what the app can do today, see the [README](README.md) and the [docs](https://antigem.github.io/docs/). The whole
 documentation as one text file, for AI tools: [llms-full.txt](https://antigem.github.io/llms-full.txt).
 
+## 2.0.9-beta.5 (beta) · 2026-12-11
+
+1. In-app updates work again: the update check and the new APK downloads point at this app's own releases (Aisha-v<version>.apk, -chroot.apk, -x86_64.apk), so a new build installs over this one and keeps all your data
+2. Release files are named Aisha-v<version>.apk now
+
 ## 2.0.9-beta.4 (beta) · 2026-12-11
 
 1. The voice assistant is Aisha now: its name, its spoken answers, the Quick Settings tile, the launcher shortcut icon and the wake phrase ("hey aisha") all use Aisha. Internal names stay as they were, so nothing else breaks
