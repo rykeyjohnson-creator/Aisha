@@ -26,10 +26,11 @@
   ],
   "is_critical": false,
   "beta": {
-    "version_code": 163,
-    "version_name": "2.0.9-beta.2",
+    "version_code": 164,
+    "version_name": "2.0.9-beta.3",
     "changelog": [
-      "New app name and icon: the app is now Aisha (the launcher name, splash screen, notification icon and the accessibility service all say Aisha). Nothing else changed in this build"
+      "The app's name is Aisha everywhere now: a new launcher icon, splash screen and notification icon, and every message inside the app (toasts, notifications, crash reports, agent prompts, settings and permission guidance) says Aisha instead of the old name",
+      "Nothing changed in how the app works: same code, same projects, same settings"
     ]
   }
 }
