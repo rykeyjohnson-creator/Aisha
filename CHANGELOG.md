@@ -7,6 +7,11 @@ edit it by hand.
 For what the app can do today, see the [README](README.md) and the [docs](https://antigem.github.io/docs/). The whole
 documentation as one text file, for AI tools: [llms-full.txt](https://antigem.github.io/llms-full.txt).
 
+## 2.0.9-beta.3 (beta) · 2026-12-11
+
+1. The app's name is Aisha everywhere now: a new launcher icon, splash screen and notification icon, and every message inside the app (toasts, notifications, crash reports, agent prompts, settings and permission guidance) says Aisha instead of the old name
+2. Nothing changed in how the app works: same code, same projects, same settings
+
 ## 2.0.9-beta.2 (beta) · 2026-12-11
 
 1. New app name and icon: the app is now Aisha (the launcher name, splash screen, notification icon and the accessibility service all say Aisha). Nothing else changed in this build
