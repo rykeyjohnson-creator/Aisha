@@ -192,7 +192,7 @@ android {
         create("release") {
             storeFile = file("release.jks")
             storePassword = "123456"
-            keyAlias = "antigem"
+            keyAlias = "aisha"
             keyPassword = "123456"
         }
     }

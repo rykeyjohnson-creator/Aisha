@@ -56,7 +56,7 @@ jobs:
           BUILD_TOOLS="$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)"
           for apk in output/*.apk; do
             "$BUILD_TOOLS/apksigner" sign \
-              --ks app/release.jks --ks-pass pass:123456 --key-pass pass:123456 --ks-key-alias antigem \
+              --ks app/release.jks --ks-pass pass:123456 --key-pass pass:123456 --ks-key-alias aisha \
               "$apk"
             "$BUILD_TOOLS/apksigner" verify --print-certs "$apk" | head -3
           done
