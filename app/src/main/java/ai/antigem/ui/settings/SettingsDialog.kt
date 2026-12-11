@@ -10238,7 +10238,7 @@ private fun AboutSubScreen(
 
                 HorizontalDivider(color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f))
 
-                // which APK this is: normal (AntiGem-v….apk), chroot (-chroot.apk) or x86_64 (-x86_64.apk, has the chroot)
+                // which APK this is: normal (Aisha-v….apk), chroot (-chroot.apk) or x86_64 (-x86_64.apk, has the chroot)
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,

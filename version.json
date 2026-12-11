@@ -26,11 +26,11 @@
   ],
   "is_critical": false,
   "beta": {
-    "version_code": 165,
-    "version_name": "2.0.9-beta.4",
+    "version_code": 166,
+    "version_name": "2.0.9-beta.5",
     "changelog": [
-      "The voice assistant is Aisha now: its name, its spoken answers, the Quick Settings tile, the launcher shortcut icon and the wake phrase (\"hey aisha\") all use Aisha. Internal names stay as they were, so nothing else breaks",
-      "New aisha_overview tool: Aisha reads every agent's chats in one go (Claude Code, Antigravity, OpenCode, Codex, DeepSeek Harness) - what is working, what waits for you, what was touched last - and tells you what is happening and what to do next"
+      "In-app updates work again: the update check and the new APK downloads point at this app's own releases (Aisha-v<version>.apk, -chroot.apk, -x86_64.apk), so a new build installs over this one and keeps all your data",
+      "Release files are named Aisha-v<version>.apk now"
     ]
   }
 }

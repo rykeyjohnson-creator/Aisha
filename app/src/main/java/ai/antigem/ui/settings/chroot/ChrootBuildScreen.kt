@@ -62,7 +62,7 @@ private const val RELEASES_PAGE = "https://github.com/antigem/antigem/releases/l
 
 /**
  * The normal build has no Linux bridge, which the Ubuntu chroot runs: instead of the chroot setup, this page downloads
- * the chroot build (AntiGem-v<version>-chroot.apk) and opens Android's installer for it. Same app and signing key, so
+ * the chroot build (Aisha-v<version>-chroot.apk) and opens Android's installer for it. Same app and signing key, so
  * it installs over this one and keeps everything; its updates are chroot builds too.
  */
 @Composable
