@@ -63,7 +63,7 @@ open class AntiGemService : Service(), LifecycleOwner, ViewModelStoreOwner, Save
     private val serviceScope = CoroutineScope(Dispatchers.Main + SupervisorJob())
 
     companion object {
-        private const val TAG = "AntiGemService"
+        private const val TAG = "AishaService"
         private const val CHANNEL_ID = "antigem_termux_service_channel"
         private const val NOTIFICATION_ID = 1337
 
@@ -285,7 +285,7 @@ open class AntiGemService : Service(), LifecycleOwner, ViewModelStoreOwner, Save
         val priority = if (wakeLockHeld) NotificationCompat.PRIORITY_HIGH else NotificationCompat.PRIORITY_LOW
 
         return NotificationCompat.Builder(this, CHANNEL_ID)
-            .setContentTitle("AntiGem")
+            .setContentTitle("Aisha")
             .setContentText(notificationText)
             .setSmallIcon(R.drawable.ic_notif_antigem)
             .setContentIntent(pendingIntent)
